@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { HTTP_STATUS_CODE } from '@/constants/status-codes';
 import userRepository from './user.repository';
+import { FilterParamsDTO, GetUserParamsDTO } from './dtos/filter-user.dto';
 
 // ----------------------------------------------------------------------
 
@@ -21,14 +22,19 @@ async function getUserById(id: string | number) {
 
 // ----------------------------------------------------------------------
 
-async function getUsers() {
-  return await userRepository.getUsers()
+async function getUsers(params?: GetUserParamsDTO) {
+  return await userRepository.getUsers(params)
+}
+
+async function getPaginatedUsers(params?: FilterParamsDTO) {
+  return await userRepository.paginate(params)
 }
 
 // ----------------------------------------------------------------------
 
 const userService = {
   getUsers,
+  getPaginatedUsers,
   getUserById,
 }
 

@@ -1,12 +1,22 @@
 import userService from '@/modules/user/user.service';
 import UserRow from './UserRow';
+import Pagination from './Pagination';
+import { getPaginatedIndex } from '@/utils/pagination';
+import { PageProps } from '@/types/page';
+import { UserFilterParams } from '../consts';
+import { convertSearchParams } from '../utils';
 
 // ----------------------------------------------------------------------
 
-export default async function UserTable() {
-  const users = await userService.getUsers();
+export default async function UserTable({ searchParams }: PageProps) {
+  const filtlerParams: UserFilterParams = await searchParams;
 
-  return (
+  const convertedParams = convertSearchParams(filtlerParams)
+
+  const { items: users, meta } = await userService.getPaginatedUsers(convertedParams);
+
+  return <>
+    <Pagination total={meta?.total} />
     <table>
       <thead>
         <tr>
@@ -22,10 +32,10 @@ export default async function UserTable() {
           <UserRow
             key={user.id}
             user={user}
-            index={index + 1}
+            index={getPaginatedIndex(index, meta)}
           />
         ))}
       </tbody>
     </table>
-  );
+  </>;
 }
