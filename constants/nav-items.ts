@@ -8,4 +8,8 @@ export const NAV_ITEMS: NavItem[] = [
     href: PATH_APP.dashboard,
     name: 'Dashboard',
   },
+  {
+    href: PATH_APP.users.index,
+    name: 'User Management',
+  },
 ]

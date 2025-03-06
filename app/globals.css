@@ -35,6 +35,26 @@ p {
   line-height: 1.6;
 }
 
+table {
+  @apply min-w-full divide-y divide-gray-200
+}
+
+thead {
+  @apply bg-gray-100
+}
+
+tbody {
+  @apply divide-y divide-gray-200
+}
+
+tbody tr:hover {
+  @apply bg-gray-50 cursor-pointer
+}
+
+td {
+  @apply px-6 py-4 text-sm
+}
+
 .nav-item {
   @apply flex h-[48px] items-center justify-center gap-2 rounded-md bg-gray-50 p-3 text-sm font-medium hover:bg-sky-100 hover:text-blue-600 md:flex-none md:justify-start md:p-2 md:px-3;
 }
