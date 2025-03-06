@@ -12,4 +12,8 @@ export const NAV_ITEMS: NavItem[] = [
     href: PATH_APP.users.index,
     name: 'User Management',
   },
+  {
+    href: PATH_APP.users.create,
+    name: 'New User Creation',
+  },
 ]

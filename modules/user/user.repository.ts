@@ -1,6 +1,9 @@
 import { prisma } from '@/prisma/db';
+import { Prisma } from '@prisma/client';
+import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library';
 import { PublicUser } from './entities/user.entity';
 import { FilterParamsDTO, GetUserParamsDTO } from './dtos/filter-user.dto';
+import { UniqueConstraint } from '../exceptions/unique-constraint.exception';
 import { createPaginator, Paginator } from '../lib/pagination';
 import { buildWhereClause } from '../lib/search';
 import { SORT_DIRECTION } from '@/constants/filters';
@@ -88,10 +91,30 @@ async function getUserById(id: number): Promise<PublicUser | null> {
 
 //---------------------------------------------------------------------------------------
 
+async function createUser(data: Prisma.UserCreateInput) {
+  try {
+    return await prisma.user.create({
+      data,
+      select: SelectFields,
+    });
+  } catch (error: any) {
+    if (error instanceof PrismaClientKnownRequestError) {
+      console.log("prisma error: ", JSON.stringify(error))
+      if (error.code === 'P2002') {
+        // P2002 is a unique key duplication error in Prisma
+        throw new UniqueConstraint("Email duplicated", error);
+      }
+    }
+  }
+}
+
+//---------------------------------------------------------------------------------------
+
 const userRepository = {
   getUsers,
   paginate,
   getUserById,
+  createUser,
 }
 
 export default userRepository;

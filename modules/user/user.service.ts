@@ -1,6 +1,9 @@
 import { notFound } from 'next/navigation';
+import { Prisma } from '@prisma/client';
 import { HTTP_STATUS_CODE } from '@/constants/status-codes';
+import { hashPassword } from '@/utils/auth';
 import userRepository from './user.repository';
+import { PublicUser } from './entities/user.entity';
 import { FilterParamsDTO, GetUserParamsDTO } from './dtos/filter-user.dto';
 
 // ----------------------------------------------------------------------
@@ -32,10 +35,56 @@ async function getPaginatedUsers(params?: FilterParamsDTO) {
 
 // ----------------------------------------------------------------------
 
+/**
+ * @throws {UniqueConstraint} if have unique constraint failed.
+ */
+async function createUser(payload: Prisma.UserCreateInput) {
+  const hashedPassword = await hashPassword(payload?.password)
+
+  return await userRepository.createUser({
+    ...payload,
+    password: hashedPassword,
+  });
+}
+
+// ----------------------------------------------------------------------
+
+/**
+ * Verifies the uniqueness of the provided username and/or email
+ * ### Code:
+ * -  `1`: No existing user.
+ * -  `0`: Both email and username already exist.
+ * - `-1`: Email already exists.
+ * - `-2`: Username already exists.
+ */
+async function verifyUniqueUser(username?: string, email?: string, userId?: number): Promise<number> {
+  const foundUsers: any = await userRepository.getUsers({ username, email })
+
+  const existingUsers = foundUsers?.filter((user: PublicUser) => user.id !== userId)
+
+  if (!existingUsers?.length) return 1;
+
+  let isEmailExist = false;
+  let isUsernameExist = false;
+
+  existingUsers?.forEach((user: PublicUser) => {
+    if (user.email === email) isEmailExist = true;
+    if (user.username === username) isUsernameExist = true;
+  });
+
+  if (isEmailExist && isUsernameExist) return 0;
+
+  return isEmailExist ? -1 : -2;
+}
+
+// ----------------------------------------------------------------------
+
 const userService = {
   getUsers,
   getPaginatedUsers,
   getUserById,
+  createUser,
+  verifyUniqueUser,
 }
 
 export default userService;
