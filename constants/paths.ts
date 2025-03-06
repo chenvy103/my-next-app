@@ -1,5 +1,6 @@
 
 export const PATH_APP = {
+  login: '/login',
   dashboard: '/dashboard',
   users: {
     index: '/users',

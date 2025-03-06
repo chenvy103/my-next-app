@@ -1,5 +1,5 @@
 import { prisma } from '@/prisma/db';
-import { Prisma } from '@prisma/client';
+import { Prisma, User } from '@prisma/client';
 import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library';
 import { PublicUser } from './entities/user.entity';
 import { FilterParamsDTO, GetUserParamsDTO } from './dtos/filter-user.dto';
@@ -89,6 +89,15 @@ async function getUserById(id: number): Promise<PublicUser | null> {
   });
 }
 
+async function getUserByEmail(email: string, includePassword?: boolean): Promise<User | null> {
+  const select = includePassword ? undefined : SelectFields;
+
+  return await prisma.user.findUnique({
+    where: { email },
+    select,
+  });
+}
+
 //---------------------------------------------------------------------------------------
 
 async function createUser(data: Prisma.UserCreateInput) {
@@ -132,6 +141,7 @@ const userRepository = {
   getUsers,
   paginate,
   getUserById,
+  getUserByEmail,
   createUser,
   updateUser,
 }
