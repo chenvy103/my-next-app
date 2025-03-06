@@ -1,12 +1,16 @@
 'use client';
 
+import { useMemo } from "react";
 import { FormProvider, useForm } from "react-hook-form";
+import { isEmpty } from "lodash";
 import { Button } from "@mui/material";
 import FormInputLabel from "@/components/FormInputLabel";
 import { USER_FIELD } from "@/constants/user-fields";
-import { createUser } from "@/actions/user";
+import { createUser, updateUser } from "@/actions/user";
 import { handleErrors } from "@/utils/errorHandlers";
 import { objectToFormData } from "@/utils/form";
+import { PublicUser } from "@/modules/user/entities/user.entity";
+import findChangesInObject from "@/utils/findChangesInObject";
 
 // ----------------------------------------------------------------------
 
@@ -14,17 +18,17 @@ export type UserFormInputs = {
   [USER_FIELD.name]: string;
   [USER_FIELD.username]: string;
   [USER_FIELD.email]: string;
-  [USER_FIELD.password]: string;
+  [USER_FIELD.password]?: string;
 }
 
-const defaultValues = {
-  [USER_FIELD.name]: '',
-  [USER_FIELD.username]: '',
-  [USER_FIELD.email]: '',
-  [USER_FIELD.password]: '',
-}
+export default function UserForm({ user } : { user?: PublicUser }) {
 
-export default function UserForm() {
+  const defaultValues = useMemo(() => ({
+    [USER_FIELD.name]: user?.name || '',
+    [USER_FIELD.username]: user?.username || '',
+    [USER_FIELD.email]: user?.email || '',
+    ...!user && { [USER_FIELD.password]: '' },
+  }), [user])
 
   const methods = useForm<UserFormInputs>({
     defaultValues,
@@ -32,10 +36,18 @@ export default function UserForm() {
 
   // Processing form submissions
   const onSubmit = async (formData: UserFormInputs) => {
-    const form = objectToFormData<UserFormInputs>(formData)
+    let acceptData = formData;
+
+    if (user) {
+      const changedData = findChangesInObject(defaultValues, formData)
+      if (isEmpty(changedData)) return window.alert("No Data Changes!");
+      acceptData = changedData as UserFormInputs;
+    }
+
+    const form = objectToFormData<UserFormInputs>(acceptData)
 
     try {
-      const result = await createUser(form);
+      const result = user ? await updateUser(Number(user.id), form) : await createUser(form);
       console.log("Result: ", result)
       if (result?.success === false) handleErrors(result, methods);
     } catch (error) {
@@ -72,7 +84,7 @@ export default function UserForm() {
               placeholder: "Enter your email",
             }}
           />
-          <FormInputLabel
+          {!user && <FormInputLabel
             label="Password"
             name={USER_FIELD.password}
             required
@@ -80,7 +92,7 @@ export default function UserForm() {
               placeholder: "Enter your password",
               type: "password",
             }}
-          />
+          />}
         </div>
         <Button type="submit"
           disabled={methods.formState.isSubmitting}

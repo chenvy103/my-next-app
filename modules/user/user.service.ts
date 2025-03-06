@@ -50,6 +50,15 @@ async function createUser(payload: Prisma.UserCreateInput) {
 // ----------------------------------------------------------------------
 
 /**
+ * @throws {UniqueConstraint} if have unique constraint failed.
+ */
+async function updateUser(userId: number, updates: Prisma.UserUpdateInput) {
+  return await userRepository.updateUser(userId, updates);
+}
+
+// ----------------------------------------------------------------------
+
+/**
  * Verifies the uniqueness of the provided username and/or email
  * ### Code:
  * -  `1`: No existing user.
@@ -84,6 +93,7 @@ const userService = {
   getPaginatedUsers,
   getUserById,
   createUser,
+  updateUser,
   verifyUniqueUser,
 }
 

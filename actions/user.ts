@@ -4,6 +4,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { isEmpty } from "lodash";
 import { PATH_APP } from "@/constants/paths";
 import { USER_FIELD } from "@/constants/user-fields";
 import { convert2Exception, InvalidInput, ResponseInputError } from "@/utils/errorConverters";
@@ -59,4 +60,32 @@ export async function createUser(formData: FormData) {
   // Only be reachable if try is successful
   revalidatePath(PATH_APP.users.index);
   redirect(PATH_APP.users.index);
+}
+
+// ----------------------------------------------------------------------
+
+export async function updateUser(userId: number, formData: FormData) {
+  const rawFormData = extractFormData(formData);
+
+  const changedKeys = Object.keys(rawFormData)
+
+  try {
+    const validatedData = await validateWithZod(rawFormData, getUserZodSchema(changedKeys));
+
+    const shouldCheckDup = !isEmpty(rawFormData?.username) || !isEmpty(rawFormData?.email)
+
+    if (shouldCheckDup) await checkDuplicateUserData(validatedData?.username, validatedData?.email);
+
+    await userService.updateUser(userId, validatedData)
+  } catch (error) {
+    //  || error instanceof UniqueConstraint
+    if (error instanceof InvalidInput) return convert2Exception(error)
+
+    throw error;
+  }
+
+  // Only be reachable if try is successful
+  revalidatePath(PATH_APP.users.index);
+  revalidatePath(PATH_APP.users.view(userId));
+  redirect(PATH_APP.users.view(userId));
 }

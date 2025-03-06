@@ -110,11 +110,30 @@ async function createUser(data: Prisma.UserCreateInput) {
 
 //---------------------------------------------------------------------------------------
 
+async function updateUser(userId: number, updates: Prisma.UserUpdateInput) {
+  try {
+    return await prisma.user.update({
+      where: { id: userId },
+      data: updates,
+      select: SelectFields,
+    });
+  } catch (error: any) {
+    if (error instanceof PrismaClientKnownRequestError) {
+      if (error.code === 'P2002') {
+        throw new UniqueConstraint("Email duplicated", error);
+      }
+    }
+  }
+}
+
+//---------------------------------------------------------------------------------------
+
 const userRepository = {
   getUsers,
   paginate,
   getUserById,
   createUser,
+  updateUser,
 }
 
 export default userRepository;

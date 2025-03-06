@@ -1,6 +1,8 @@
 import { format } from 'date-fns'
 import { ja } from "date-fns/locale";
+import Link from 'next/link';
 import userService from '@/modules/user/user.service';
+import { PATH_APP } from '@/constants/paths';
 import { PageProps } from "@/types/page"
 
 // ----------------------------------------------------------------------
@@ -20,6 +22,7 @@ export default async function UserDetailPage({ params }: PageProps) {
             <p>User Name: {username}</p>
             <p>Email: {email}</p>
             <p>Updated At: {formattedUpdatedAt}</p>
+            <Link href={PATH_APP.users.edit(id)} className='btn'>Edit</Link>
         </div>
     )
 }
