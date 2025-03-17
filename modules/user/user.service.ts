@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { Prisma } from '@prisma/client';
+import { cookies } from 'next/headers';
 import { HTTP_STATUS_CODE } from '@/constants/status-codes';
 import { hashPassword } from '@/utils/auth';
 import userRepository from './user.repository';
@@ -9,7 +10,15 @@ import { FilterParamsDTO, GetUserParamsDTO } from './dtos/filter-user.dto';
 // ----------------------------------------------------------------------
 
 async function getUserById(id: string | number) {
-  const response = await fetch(`${process.env.API_BASE_URL}/api/users/${id}`);
+  // Get token from NextAuth cookie
+  const cookieStore = await cookies();
+  const token = cookieStore.get("authjs.session-token")?.value
+
+  const response = await fetch(`${process.env.API_BASE_URL}/api/users/${id}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
 
   if (response.ok) {
     const data = await response.json();

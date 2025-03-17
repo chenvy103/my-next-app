@@ -1,12 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
+import { auth } from "@/auth";
 import { NAV_ITEMS } from "@/constants/nav-items";
+import { SYSTEM_ROLE } from "@/constants/app";
 
 export default async function SideNav() {
+  const session = await auth();
+
+  const currentRole = session?.user ? SYSTEM_ROLE.member : SYSTEM_ROLE.guest;
+
+  const items = NAV_ITEMS.filter(({ roles }) => {
+    return !roles?.length ? true : roles.includes(currentRole);
+  })
 
   return (
     <>
-      {NAV_ITEMS.map(({ href, name, iconSrc }) => {
+      {items?.map(({ href, name, iconSrc }) => {
         return (
           <Link
             key={href}
