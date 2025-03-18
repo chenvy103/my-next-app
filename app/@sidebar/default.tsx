@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { NAV_ITEMS } from "@/constants/nav-items";
-import { SYSTEM_ROLE } from "@/constants/app";
+import { getSystemRole } from "@/utils/auth";
 
 export default async function SideNav() {
   const session = await auth();
 
-  const currentRole = session?.user ? SYSTEM_ROLE.member : SYSTEM_ROLE.guest;
+  const currentRole = getSystemRole(session?.user?.isAdmin)
 
   const items = NAV_ITEMS.filter(({ roles }) => {
     return !roles?.length ? true : roles.includes(currentRole);

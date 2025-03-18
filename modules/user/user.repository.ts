@@ -17,6 +17,7 @@ const SelectFields: { [K in keyof PublicUser]: true } = {
   name: true,
   email: true,
   username: true,
+  isAdmin: true,
   createdAt: true,
   updatedAt: true,
 };

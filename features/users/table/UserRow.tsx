@@ -26,6 +26,15 @@ export default function UserRow({ user, index }: {
       <td>{user.name}</td>
       <td>{user.email}</td>
       <td>
+        {user.isAdmin && (
+          <img
+            src="https://img.icons8.com/?size=100&id=82766&format=png&color=228BE6"
+            alt="Check logo"
+            width={20}
+          />
+        )}
+      </td>
+      <td>
         {user?.updatedAt &&
           formatDistance(new Date(user.updatedAt), new Date(), {
             addSuffix: true,

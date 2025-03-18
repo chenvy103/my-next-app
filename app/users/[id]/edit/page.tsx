@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { auth } from '@/auth';
 import Breadcrumbs from "@/components/Breadcrumbs";
 import UserForm from "@/features/users/form";
 import userService from "@/modules/user/user.service";
@@ -23,13 +24,22 @@ const generateLinks = (current: any) => ([
 export default async function UserEditPage({ params }: PageProps) {
   const { id } = await params
 
-  const data = await userService.getUserById(Number(id));
+  // Parallel data fetching
+  const [data, session] = await Promise.all([
+    userService.getUserById(Number(id)),
+    auth()
+  ]);
+
+  const isSelf = session?.user?.id === data?.id?.toString()
 
   return (
     <div>
       <Breadcrumbs links={generateLinks(data)} />
       <Suspense>
-        <UserForm user={data} />
+        <UserForm
+          user={data}
+          canEditRole={!isSelf}
+        />
       </Suspense>
     </div>
   );

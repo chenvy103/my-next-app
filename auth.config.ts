@@ -10,8 +10,15 @@ export const authConfig = {
     signIn: PATH_APP.login, // if not, will be redirected to NextAuth.js default page
   },
   callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.isAdmin = user.isAdmin;
+      }
+      return token;
+    },
     async session({ session, token }) {
       session.user.id = token.sub || '';  // Add userID to session
+      session.user.isAdmin = token.isAdmin;
       return session;
     },
   },
@@ -29,6 +36,7 @@ export const authConfig = {
           id: user.id?.toString(), // Convert number to string
           name: user.name,
           email: user.email,
+          isAdmin: user.isAdmin || false,
         };
       },
     }),

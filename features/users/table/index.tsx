@@ -24,6 +24,7 @@ export default async function UserTable({ searchParams }: PageProps) {
           <td>Username</td>
           <td>Full Name</td>
           <td>Email</td>
+          <td>Role</td>
           <td>Last Updated</td>
         </tr>
       </thead>

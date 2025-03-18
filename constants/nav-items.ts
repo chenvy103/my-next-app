@@ -13,16 +13,16 @@ export const NAV_ITEMS: NavItem[] = [
   {
     href: PATH_APP.dashboard,
     name: 'Dashboard',
-    roles: [SYSTEM_ROLE.member],
+    roles: [SYSTEM_ROLE.member, SYSTEM_ROLE.administrator],
   },
   {
     href: PATH_APP.users.index,
     name: 'User Management',
-    roles: [SYSTEM_ROLE.member],
+    roles: [SYSTEM_ROLE.administrator],
   },
   {
     href: PATH_APP.users.create,
     name: 'New User Creation',
-    roles: [SYSTEM_ROLE.member],
+    roles: [SYSTEM_ROLE.administrator],
   },
 ]

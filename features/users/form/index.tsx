@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { isEmpty } from "lodash";
 import { Button } from "@mui/material";
+import { RHFSwitch } from "@/components/hook-form";
 import FormInputLabel from "@/components/FormInputLabel";
 import { USER_FIELD } from "@/constants/user-fields";
 import { createUser, updateUser } from "@/actions/user";
@@ -19,14 +20,22 @@ export type UserFormInputs = {
   [USER_FIELD.username]: string;
   [USER_FIELD.email]: string;
   [USER_FIELD.password]?: string;
+  [USER_FIELD.isAdmin]: boolean;
 }
 
-export default function UserForm({ user } : { user?: PublicUser }) {
+export default function UserForm({
+  user,
+  canEditRole = true,
+} : {
+  user?: PublicUser;
+  canEditRole?: boolean;
+}) {
 
   const defaultValues = useMemo(() => ({
     [USER_FIELD.name]: user?.name || '',
     [USER_FIELD.username]: user?.username || '',
     [USER_FIELD.email]: user?.email || '',
+    [USER_FIELD.isAdmin]: user?.isAdmin || false,
     ...!user && { [USER_FIELD.password]: '' },
   }), [user])
 
@@ -93,6 +102,16 @@ export default function UserForm({ user } : { user?: PublicUser }) {
               type: "password",
             }}
           />}
+          <RHFSwitch
+            label="Is this user a system administrator?"
+            name={USER_FIELD.isAdmin}
+            disabled={!canEditRole}
+            labelPlacement="start"
+            sx={{
+              width: 'fit-content',
+              ml: 0,
+            }}
+          />
         </div>
         <Button type="submit"
           disabled={methods.formState.isSubmitting}
