@@ -35,6 +35,10 @@ p {
   line-height: 1.6;
 }
 
+.spaced-list li:not(:last-child) {
+  margin-bottom: 12px;
+}
+
 table {
   @apply min-w-full divide-y divide-gray-200
 }
@@ -65,4 +69,15 @@ td {
 
 .btn-error {
   @apply bg-red-500 hover:bg-red-400
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.link {
+  @apply text-sm text-blue-500 hover:underline w-fit h-fit
 }

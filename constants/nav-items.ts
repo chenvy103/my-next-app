@@ -25,4 +25,8 @@ export const NAV_ITEMS: NavItem[] = [
     name: 'New User Creation',
     roles: [SYSTEM_ROLE.administrator],
   },
+  {
+    href: PATH_APP.posts.index,
+    name: 'Blog posts',
+  },
 ]

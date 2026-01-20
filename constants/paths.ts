@@ -8,4 +8,7 @@ export const PATH_APP = {
     view: (id?: string | number) => `/users/${id}`,
     edit: (id?: string | number) => `/users/${id}/edit`,
   },
+  posts: {
+    index: '/posts',
+  },
 }
