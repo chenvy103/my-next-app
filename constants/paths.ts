@@ -10,5 +10,6 @@ export const PATH_APP = {
   },
   posts: {
     index: '/posts',
+    myPosts: '/posts/mine',
   },
 }

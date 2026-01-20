@@ -10,6 +10,7 @@ import { HTTP_STATUS_CODE } from '@/constants/status-codes';
 const PROTECTED_ROUTES = [
     PATH_APP.dashboard,
     PATH_APP.users.index,
+    `${PATH_APP.posts.index}/`, // Chỉ chặn /posts/...
 ];
 const PROTECTED_APIS = ["/api"];
 
