@@ -1,3 +1,9 @@
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Account Management',
+  description: 'Discover how to effectively utilize the Account Management page for account details, and user preferences.',
+};
 
 export default function RootLayout({
   children,

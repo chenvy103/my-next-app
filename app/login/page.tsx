@@ -1,5 +1,11 @@
 import { Suspense } from 'react';
+import { Metadata } from 'next';
 import LoginForm from '@/features/login/Form';
+
+export const metadata: Metadata = {
+  title: 'Sign In',
+  description: 'Sign in · For my personal use · For work or my business.',
+};
 
 export default function LoginPage() {
   return (
