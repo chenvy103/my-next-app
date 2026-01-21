@@ -34,4 +34,9 @@ export const NAV_ITEMS: NavItem[] = [
     name: 'My Posts',
     roles: [SYSTEM_ROLE.member, SYSTEM_ROLE.administrator],
   },
+  {
+    href: PATH_APP.posts.create,
+    name: 'Start a post',
+    roles: [SYSTEM_ROLE.member, SYSTEM_ROLE.administrator],
+  },
 ]

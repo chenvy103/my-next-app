@@ -58,8 +58,15 @@ async function getPosts(params?: GetPostParams): Promise<Post[] | Post<Author>[]
 
 //---------------------------------------------------------------------------------------
 
+async function createPost(data: Post) {
+  return await prisma.post.create({ data });
+}
+
+//---------------------------------------------------------------------------------------
+
 const postRepository = {
   getPosts,
+  createPost,
 }
 
 export default postRepository;
