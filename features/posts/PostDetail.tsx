@@ -3,6 +3,7 @@ import Link from "next/link";
 import { auth } from "@/auth";
 import { Author, Post } from "@/modules/post/entities/post.entity";
 import { PATH_APP } from "@/constants/paths";
+import DeletePost from "./DeletePost";
 
 // ----------------------------------------------------------------------
 
@@ -53,6 +54,10 @@ export default async function PostDetail({ post }: { post: Post<Author> | Post }
               &nbsp;Edit post
             </Link>
           )}
+          <DeletePost
+            postId={postId}
+            title={title}
+          />
         </div>
       )}
     </div>

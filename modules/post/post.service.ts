@@ -35,11 +35,18 @@ async function updatePost(postId: string, payload: UpdatePostDTO) {
 
 // ----------------------------------------------------------------------
 
+async function deletePost(postId: string) {
+  return await postRepository.deletePost(postId)
+}
+
+// ----------------------------------------------------------------------
+
 const postService = {
   getPosts,
   getPostById,
   createPost,
   updatePost,
+  deletePost,
 }
 
 export default postService;

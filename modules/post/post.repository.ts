@@ -89,11 +89,20 @@ async function updatePost(postId: string, updates: UpdatePostDTO) {
 
 //---------------------------------------------------------------------------------------
 
+async function deletePost(postId: string) {
+  return await prisma.post.delete({
+    where: { id: postId }
+  });
+}
+
+//---------------------------------------------------------------------------------------
+
 const postRepository = {
   getPosts,
   getPostById,
   createPost,
   updatePost,
+  deletePost,
 }
 
 export default postRepository;

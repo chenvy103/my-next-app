@@ -61,3 +61,17 @@ export async function updatePost(postId: string, formData: FormData) {
   revalidatePath(PATH_APP.posts.myPosts);
   redirect(PATH_APP.posts.myPosts);
 }
+
+// ----------------------------------------------------------------------
+
+export async function deletePost(postId: string) {
+  try {
+    await postService.deletePost(postId)
+  } catch (error) {
+    throw error;
+  }
+
+  // Only be reachable if try is successful
+  revalidatePath(PATH_APP.posts.index);
+  revalidatePath(PATH_APP.posts.myPosts);
+}
