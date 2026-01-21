@@ -8,7 +8,7 @@ import { POST_FIELD } from "@/constants/post-fields";
 import FormInputLabel from "@/components/FormInputLabel";
 import { getPostYupSchema } from "@/schemas/post";
 import { objectToFormData } from "@/utils/form";
-import { createPost } from "@/actions/post";
+import { createPost, updatePost } from "@/actions/post";
 import { Post } from "@/modules/post/entities/post.entity";
 import { handleErrors } from "@/utils/errorHandlers";
 
@@ -38,7 +38,7 @@ export default function PostForm({ post }: { post?: Post }) {
     form.append(POST_FIELD.published, (action === "publish").toString())
 
     try {
-      const result = await createPost(form);
+      const result = post ? await updatePost(post.id!, form) : await createPost(form);
       console.log("Result: ", result)
       if (result?.success === false) handleErrors(result, methods);
     } catch (error) {

@@ -12,5 +12,6 @@ export const PATH_APP = {
     index: '/posts',
     myPosts: '/posts/mine',
     create: '/posts/create',
+    edit: (id?: string) => `/posts/${id}/edit`,
   },
 }

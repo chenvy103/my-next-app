@@ -10,6 +10,8 @@ export default async function PostDetail({ post }: { post: Post<Author> | Post }
   const session = await auth();
   const { id: postId = '', title, content, author, updatedAt, published } = post ?? {}
 
+  const isOwner = Number(session?.user?.id) === post?.authorId;
+
   return (
     <div className="card">
       <h1>{title}</h1>
@@ -35,6 +37,24 @@ export default async function PostDetail({ post }: { post: Post<Author> | Post }
         </p>
       </div>
       <p style={{ whiteSpace: 'pre-wrap', marginTop: 16, marginBottom: 16 }}>{content}</p>
+      {isOwner && (
+        <div className="flex flex-row gap-4"
+          style={{ alignItems: 'center' }}
+        >
+          {!published && (
+            <Link href={PATH_APP.posts.edit(postId)}
+              className="link flex"
+            >
+              <img
+                src="https://img.icons8.com/?size=100&id=71201&format=png&color=228BE6"
+                alt="Edit logo"
+                style={{ width: 20, height: 20 }}
+              />
+              &nbsp;Edit post
+            </Link>
+          )}
+        </div>
+      )}
     </div>
   )
 }

@@ -41,3 +41,23 @@ export async function createPost(formData: FormData) {
   revalidatePath(PATH_APP.posts.myPosts);
   redirect(PATH_APP.posts.myPosts);
 }
+
+// ----------------------------------------------------------------------
+
+export async function updatePost(postId: string, formData: FormData) {
+  const rawFormData = extractFormData(formData);
+
+  try {
+    const validatedData = await validateWithZod(rawFormData, getPostZodSchema());
+    await postService.updatePost(postId, validatedData);
+  } catch (error) {
+    //  || error instanceof UniqueConstraint
+    if (error instanceof InvalidInput) return convert2Exception(error)
+    throw error;
+  }
+
+  // Only be reachable if try is successful
+  revalidatePath(PATH_APP.posts.index);
+  revalidatePath(PATH_APP.posts.myPosts);
+  redirect(PATH_APP.posts.myPosts);
+}

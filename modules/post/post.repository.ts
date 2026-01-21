@@ -1,6 +1,7 @@
 import { prisma } from '@/prisma/db';
 import { buildWhereClause } from '../lib/search';
 import { Author, Post } from './entities/post.entity';
+import { UpdatePostDTO } from './dtos/update-post.dto';
 
 //---------------------------------------------------------------------------------------
 
@@ -58,15 +59,41 @@ async function getPosts(params?: GetPostParams): Promise<Post[] | Post<Author>[]
 
 //---------------------------------------------------------------------------------------
 
+async function getPostById(id: string, includeAuthor: boolean = false) {
+  const include = includeAuthor ? {
+    author: {
+      select: AuthorSelectFields,
+    }
+  } : undefined;
+
+  return await prisma.post.findUnique({
+    where: { id },
+    include,
+  });
+}
+
+//---------------------------------------------------------------------------------------
+
 async function createPost(data: Post) {
   return await prisma.post.create({ data });
 }
 
 //---------------------------------------------------------------------------------------
 
+async function updatePost(postId: string, updates: UpdatePostDTO) {
+  return await prisma.post.update({
+    where: { id: postId },
+    data: updates,
+  });
+}
+
+//---------------------------------------------------------------------------------------
+
 const postRepository = {
   getPosts,
+  getPostById,
   createPost,
+  updatePost,
 }
 
 export default postRepository;

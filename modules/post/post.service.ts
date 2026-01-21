@@ -1,6 +1,7 @@
 import postRepository from './post.repository';
 import { FilterParamsDTO, FilterParamsWithAuthorDTO, FilterParamsWithoutAuthorDTO } from './dtos/filter-post.dto';
 import { CreatePostDTO } from './dtos/create-post.dto';
+import { UpdatePostDTO } from './dtos/update-post.dto';
 import { Author, Post } from './entities/post.entity';
 
 // ----------------------------------------------------------------------
@@ -16,15 +17,29 @@ async function getPosts(params?: FilterParamsDTO) {
 
 // ----------------------------------------------------------------------
 
+async function getPostById(postId: string, includeAuthor?: boolean) {
+  return await postRepository.getPostById(postId, includeAuthor)
+}
+
+// ----------------------------------------------------------------------
+
 async function createPost(payload: CreatePostDTO) {
   return await postRepository.createPost(payload)
 }
 
 // ----------------------------------------------------------------------
 
+async function updatePost(postId: string, payload: UpdatePostDTO) {
+  return await postRepository.updatePost(postId, payload)
+}
+
+// ----------------------------------------------------------------------
+
 const postService = {
   getPosts,
+  getPostById,
   createPost,
+  updatePost,
 }
 
 export default postService;
